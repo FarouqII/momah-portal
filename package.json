@@ -1,0 +1,12 @@
+{
+  "name": "momah-guidelines-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Technical guidelines portal with admin page. The public site is static; the server adds the admin page and the forms inbox (Node 18+, no packages to install).",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "admin:password": "node server/server.mjs --set-password"
+  },
+  "engines": { "node": ">=18" }
+}
