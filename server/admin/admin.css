@@ -191,7 +191,7 @@ progress::-moz-progress-bar{background:var(--green)}
 /* long forms: keep Save in reach */
 form.card>.actions{position:sticky;bottom:0;background:var(--panel);padding:12px 0 4px;margin-top:22px;border-top:1px solid var(--line);z-index:5}
 /* + Add menu */
-.addmenu{position:relative;display:inline-block;margin-top:16px}
+.addmenu{position:relative;display:inline-block;margin:16px 0px}
 .btn.add{background:var(--green);border-color:var(--green);color:#10260a;font-size:17px;min-height:48px;padding:8px 26px;box-shadow:0 4px 14px #0003}
 .btn.add:hover{background:#7dbb45;border-color:#7dbb45}
 #addlist{position:absolute;z-index:30;top:calc(100% + 8px);inset-inline-start:0;min-width:260px;margin:0;padding:6px;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0004;animation:pillin .18s ease-out}

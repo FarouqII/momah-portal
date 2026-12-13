@@ -1,60 +1,232 @@
-# Technical Guidelines Portal (with admin page)
+# بوابة الأدلة الفنية: الإصدار ثنائي اللغة (v4) مع لوحة الإدارة
 
-The public portal is the delivered one (`site/`), unchanged in look and behaviour. This package adds:
+افتح `site/index.html` في Chrome أو Edge للمعاينة السريعة للموقع العام. لا تحتاج خادمًا ولا اتصالًا بالإنترنت. (لوحة الإدارة واستقبال النماذج يحتاجان إلى تشغيل الخادم المرفق، انظر القسم «التشغيل».)
 
-* an **admin page** (`/admin/`) to add, edit and delete manuals and drawings (with their files), glossary terms and update-log entries;
-* a **drawings** section that appears only when at least one drawing exists;
-* the portal's **forms** (guideline feedback and contact messages) delivered to the admin page;
-* small reading aids: Tiles/List view switch, previous/next manual, document title bar while scrolling.
+- 16 دليلًا على أربعة محاور وفق التصنيف المعتمد (MS-01 ضمن التخطيط والدراسات، SD-01 قيد الإعداد).
+- لكل دليل نسخة عربية وإنجليزية (REV1). الواجهة العربية تعرض العربية، والإنجليزية تعرض الإنجليزية، ويمكن فتح النسخة الأخرى من العارض.
+- العرض داخل البوابة بصيغة PDF، والتنزيل بصيغتي PDF وWord للنسختين.
+- البحث في النص الكامل للنسخة المعروضة صفحةً صفحة، والمسرد.
 
-## Run it
+**المضاف في هذه الحزمة** (لا يُحذف شيء من الموقع المسلَّم ولا يتغير شكله أو سلوكه):
 
-Needs [Node.js 18 or later](https://nodejs.org). Nothing to install.
+- **لوحة إدارة** على `/admin/` لإضافة الأدلة وتعديلها وحذفها مع ملفاتها (PDF وWord)، وتعديل المسرد وسجل التحديثات، وقراءة الرسائل الواردة من النماذج.
+- **قسم المخططات**: صفحات وروابط مثل الأدلة تمامًا، ولا يظهر أي أثر له في البوابة ما لم يوجد مخطط واحد على الأقل.
+- **النماذج** (ملاحظات على الدليل، رسالة التواصل) تصل إلى صندوق في لوحة الإدارة، مع رقم مرجعي يظهر للمرسل.
+- تحسينات قراءة صغيرة: تبديل عرض المكتبة (بطاقات/قائمة)، زر الدليل السابق/التالي، وشريط عنوان الدليل عند التمرير.
+
+## الملفات
+
+- `site/docs/<CODE>-ar|en.pdf` و`.docx`، `site/assets/covers/<CODE>-ar|en.jpg`، `site/text/<CODE>-ar|en.js` نصوص البحث، `site/js/data.js` البيانات.
+- PDF مصدَّرة من ملفات Word النهائية في 11 ديسمبر 2026. GL-02 وPS-01 العربيان صُدّرا بمحاذاة يمين بدل الضبط الكامل (تجنبًا لتوقف LibreOffice).
+- جديد: `server/` (الخادم ولوحة الإدارة)، `site/js/drawings.js` (المخططات، فارغ حتى تُضاف)، `site/js/updates.js` (سجل التحديثات)، `package.json`، `start.sh` و`start.bat`.
+- `tools/` أدوات تحديث البيانات على جهاز الاستشاري، ولا تُرفع على الخادم.
+- مجلد `server/data/` يُنشأ عند أول تشغيل: كلمة مرور الإدارة (مشفّرة)، الرسائل الواردة، الإعدادات، النسخ الاحتياطية والمحذوفات. **لا يُنسخ إلى أي مستودع ولا يُشارك.**
+
+## الفكرة باختصار
+
+الموقع العام «موقع ثابت»: صفحات وتنسيق وصور وملفات PDF وWord تُقدَّم كما هي، بلا قاعدة بيانات. الجديد أن **خادمًا صغيرًا** (Node.js، بلا أي حزم للتثبيت) يقدّم نفس الموقع ويضيف لوحة الإدارة واستقبال النماذج. تعديلات لوحة الإدارة تُكتب مباشرة في ملفات المجلد `site/` نفسه (docs وassets/covers وtext وjs)، فلا قاعدة بيانات ولا خطوة نشر إضافية.
+
+## التشغيل
+
+المتطلب الوحيد [Node.js 18 أو أحدث](https://nodejs.org). لا يوجد شيء يُثبَّت.
 
 ```
-node server/server.mjs          (or: ./start.sh   /   start.bat)
+node server/server.mjs          (أو: ./start.sh   /   start.bat)
 ```
 
-* Portal: http://localhost:8080/  ·  Admin: http://localhost:8080/admin/
-* First start prints a random admin password once. Change it with `node server/server.mjs --set-password`.
-* Settings (environment variables): `PORT`, `HOST`, `MAX_UPLOAD_MB` (default 200), `TRUST_PROXY=1` when behind a reverse proxy with HTTPS, `ADMIN_PASSWORD` to set the password from the environment.
-* The server only serves `site/`; you can still open `site/index.html` directly or host `site/` on any static server. Without the server there is no admin page and the portal's forms report that they could not be sent..
+- الموقع: `http://localhost:8080/` ولوحة الإدارة: `http://localhost:8080/admin/`
+- متغيرات البيئة (اختيارية): `PORT` (الافتراضي 8080)، `HOST` (يوصى بـ `127.0.0.1` خلف وكيل عكسي)، `MAX_UPLOAD_MB` (الافتراضي 200)، `TRUST_PROXY=1` عند التشغيل خلف وكيل عكسي بـ HTTPS، `ADMIN_PASSWORD` لتحديد كلمة المرور من البيئة، `DATA_DIR` لحفظ الملفات على قرص دائم في المنصات التي تمسح قرص الحاوية عند كل إعادة تشغيل (يُنسخ الموقع إليه عند أول تشغيل، وتتجدد ملفات الكود فقط بعدها).
 
-## The admin page
+### كلمة مرور لوحة الإدارة
 
-**Manuals** – every field of the portal's manual records: code, Arabic/English titles, axis, status (draft / approved / in preparation), revision, date, Arabic/English official summaries, tables, figures, cross-references, related manuals, and for each language edition a PDF and a Word file.
-When you choose a PDF the admin reads it in your browser, exactly the data the portal needs, and shows it before saving: page count, contents list from the PDF bookmarks, cover (page 1) and the text of every page for search (`site/text/<CODE>-<lang>.js`). Arabic text is repaired against the matching Word file, as `tools/arfix.py` does. Files are stored as `site/docs/<CODE>-<ar|en>.pdf|docx`, covers as `site/assets/covers/<CODE>-<lang>.jpg`, and the record is saved into `site/js/data.js` in the same layout `tools/gen_data.py` writes. Other records in that file are left byte-for-byte as they were.
-A published manual needs at least one PDF; a Word file needs its PDF. Set the status to “In preparation” to add a manual with no files (it shows the placeholder cover).
+1. **أول تشغيل:** يطبع الخادم كلمة مرور عشوائية **مرة واحدة** في نافذة الأوامر (`First start - your admin password is: ...`). احفظها فورًا، فهي لا تظهر مرة أخرى.
+2. **لاختيار كلمة مرور خاصة:** أوقف الخادم ثم نفّذ `node server/server.mjs --set-password` (أو `npm run admin:password`) وأدخل كلمة لا تقل عن 8 أحرف. تُحفظ مشفّرة في `server/data/admin.json`.
+3. **للخوادم والحاويات:** اضبط المتغير `ADMIN_PASSWORD` (تنبيه: ما دام هذا المتغير مضبوطًا فهو المعتمد دائمًا ويتجاوز الكلمة المحفوظة). الاسم بأحرف كبيرة تمامًا، وبلا علامات اقتباس أو مسافات، ويلزم إعادة التشغيل بعد تغييره.
+4. تنتهي الجلسة بعد 8 ساعات، ويُقفل الدخول 15 دقيقة بعد 5 محاولات خاطئة، وتنتهي كل الجلسات عند إعادة تشغيل الخادم.
+5. لا تُسلَّم كلمة المرور التجريبية، ولا يُرفع `server/data/` إلى Git (وهو مستثنى في `.gitignore`).
 
-**Drawings** – code, titles, summary, revision, date; a PDF per language (optional, shown in the portal's reader like a manual) and any number of original files (DWG, DXF, DWF, RVT, IFC, XLSX, ZIP, images). Saved into `site/js/drawings.js`; files under `site/drawings/`. Delete the last drawing and every drawing page, link and band disappears from the portal.
+## لوحة الإدارة
 
-**Glossary** – add, edit, delete and search terms (abbreviation, English and Arabic meaning, and the manuals that define it). The list stays alphabetical. Saved in the `GLOSSARY` part of `site/js/data.js`.
+يختار الواجهة العربية أو الإنجليزية زر اللغة في الأعلى (تتبع اختيار البوابة)، والتصميم يتبع نمط البوابة وحالتي الفاتح والداكن. الصفحة الرئيسية للوحة تعرض الأدلة مجمّعة حسب المحاور مع الأغلفة، وبحثًا بالرمز أو الاسم (اضغط `/` للانتقال إلى البحث)، وترشيحًا بالحالة، وزر **+ إضافة** الأخضر.
 
-**Updates** – the timeline shown on the home page and the Updates page: date, Arabic/English text and the guidelines it concerns, newest first. Saved in `site/js/updates.js` (the portal falls back to the delivered list if that file is missing). The “last content update” date in the footer follows the newest entry.
+**الأدلة** – كل حقول سجل الدليل: الرمز، العنوانان العربي والإنجليزي، المحور، الحالة (مسودة مراجعة / معتمد / قيد الإعداد)، رقم الإصدار، التاريخ، الملخصان الرسميان، عدد الجداول والأشكال، الإحالات، الأدلة المرتبطة، ولكل لغة ملف PDF وملف Word. عند اختيار PDF تقرأه لوحة الإدارة في متصفحك وتعرض ما سيُحفظ قبل الحفظ: عدد الصفحات، قائمة الفصول من إشارات PDF، الغلاف (الصفحة الأولى)، ونص كل صفحة للبحث. يُصلَّح النص العربي بالرجوع إلى ملف Word المقابل كما تفعل `tools/arfix.py`. يمكن اختيار صورة غلاف بدلًا من غلاف الصفحة الأولى (يبقى مجلد `assets/covers` هو المصدر كما هو). الدليل المنشور يحتاج PDF واحدًا على الأقل، وWord يحتاج PDF. اختر الحالة «قيد الإعداد» لإضافة دليل بلا ملفات (يظهر بغلاف بديل).
 
-**Manuals / Drawings** – a small version of the portal: search by code or name (press `/`), filter by status, manuals grouped by axis with covers. Each card has an *Accept comments* switch that closes new comments on that guideline only.
+**المخططات** – الرمز والعنوانان والملخص والإصدار والتاريخ، وPDF لكل لغة (اختياري، يُعرض في القارئ كالأدلة) وأي عدد من الملفات الأصلية (DWG وDXF وDWF وRVT وIFC وXLSX وZIP وصور). تُحفظ في `site/js/drawings.js` والملفات في `site/drawings/`. عند حذف آخر مخطط تختفي كل صفحات المخططات وروابطها من البوابة.
 
-**Forms** – the top of this tab has two switches that close new guideline comments everywhere, or contact messages. The portal then shows “currently closed” instead of the form, and the server refuses submissions. Saved in `server/data/settings.json`.  everything submitted through the portal's forms, in its own inbox (separate from anything else): filter by type, mark as handled, delete, download all as CSV. Stored in `server/data/submissions.json`. Nothing is emailed. Each submission gets a reference number shown to the sender (`GL-02-2026-48210`, `SUP-…`).
+**المسرد** – إضافة وتعديل وحذف وبحث في المصطلحات (المختصر، المعنى بالإنجليزية والعربية، الأدلة التي تعرّفه). يبقى الترتيب أبجديًا. يُحفظ في قسم `GLOSSARY` من `site/js/data.js`.
 
-Deleted or replaced files are moved to `server/data/trash/`, and `server/data/backups/` keeps one copy of the previous `data.js` / `drawings.js`.
+**التحديثات** – السجل الزمني في الصفحة الرئيسية وصفحة التحديثات: التاريخ، النص العربي والإنجليزي، والأدلة المعنية، الأحدث أولًا. يُحفظ في `site/js/updates.js` (كان في المصفوفة `UPD` داخل `app.js`). يتبع تاريخ «آخر تحديث» في التذييل أحدث بند.
 
-## Notes
+**النماذج الواردة** – كل ما يرسله الزوار من نماذج البوابة في صندوق مستقل: ترشيح بالنوع، وسم «تمت المعالجة»، حذف، وتنزيل الكل بصيغة CSV. تُحفظ في `server/data/submissions.json`. لا يُرسل أي بريد. يحصل كل مرسِل على رقم مرجعي مثل `GL-02-2026-48210`. أعلى الصفحة **مفتاحان** لإيقاف استقبال ملاحظات الأدلة في كل الأدلة أو رسائل التواصل، وعلى بطاقة كل دليل مفتاح «استقبال الملاحظات» لإيقاف الدليل وحده. عند الإيقاف **يختفي النموذج** من البوابة ويرفض الخادم أي إرسال؛ والرسائل السابقة تبقى في الصندوق. الملاحظات لا تُنشر في البوابة أبدًا.
 
-* **Reader and PDF loading are untouched.** The portal still loads PDF.js from cdnjs as delivered. To self-host it, set `window.PORTAL_PDFJS` in `index.html` as their comment says. (The admin uses its own bundled PDF.js copy in `server/admin/vendor/`, so it works offline.)
-* **`tools/gen_data.py` and the admin work on the same data.** `gen_data.py` now only rebuilds the manuals it finds sources for (`python3 gen_data.py <work folder> [--only GL-02 DM-01] [--date 2026-12-20]`). It keeps everything edited in the admin (titles, summaries, status, axis, glossary, update log, drawings) and never deletes files it has no source for. Manuals added in the admin are listed as “not in data.js … add it in the admin” only when you have sources for a code it does not know; add new manuals in the admin first. The admin always reads the files fresh, so a `gen_data.py` run shows up on the portal immediately. Re-running it on a manual rewrites that manual's files, cover and search text only.
-* **Search text.** The admin extracts page text with PDF.js; `gen_data.py` uses PyMuPDF/pdftotext. English text is identical; Arabic agrees except for small differences in reading order.
-* **Not in the admin:** the axis descriptions, FAQ, help and legal pages (`app.js`).
-* Put the server behind HTTPS in production (`TRUST_PROXY=1`). Never ship the development password.
+الملفات المحذوفة أو المستبدلة تُنقل إلى `server/data/trash/`، ويحتفظ `server/data/backups/` بنسخة واحدة من `data.js` و`drawings.js` و`updates.js` قبل آخر تعديل.
 
-## What changed in their files
+## الرفع على رابط رسمي
 
-| File | Change |
+### الخيار الموصى به: تشغيل الخادم خلف وكيل عكسي (Nginx أو IIS) على خادم الوزارة أو سحابة داخل المملكة
+
+هذا هو الخيار الذي يعمل معه كل شيء: الموقع ولوحة الإدارة والنماذج.
+
+- إنشاء نطاق فرعي رسمي، مثل guidelines.momah.gov.sa، مع شهادة HTTPS.
+- نسخ مجلد المشروع كاملًا (`site/` و`server/` و`package.json`، والأدوات اختيارية) إلى الخادم، وتثبيت Node.js 18 أو أحدث.
+- تشغيل الخادم كخدمة تعيد التشغيل تلقائيًا (مثال systemd أدناه، أو NSSM على ويندوز)، على `127.0.0.1` فقط حتى لا يصله أحد إلا عبر الوكيل.
+- الاستضافة داخل المملكة على بنية حكومية معتمدة مطلوبة لمتطلبات الأمن السيبراني وحماية البيانات، ولذلك لا يُنصح بالاستضافة على railway.app (خوادم خارج المملكة)، وقد استُخدمت فقط للعرض التجريبي.
+
+مثال خدمة systemd (`/etc/systemd/system/guidelines.service`):
+
+```
+[Unit]
+Description=Guidelines portal
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/guidelines
+ExecStart=/usr/bin/node server/server.mjs
+Environment=PORT=8080 HOST=127.0.0.1 TRUST_PROXY=1
+EnvironmentFile=/etc/guidelines.env      # فيه سطر: ADMIN_PASSWORD=...
+Restart=always
+User=guidelines
+
+[Install]
+WantedBy=multi-user.target
+```
+
+مثال Nginx:
+
+```
+server {
+  listen 443 ssl http2;
+  server_name guidelines.momah.gov.sa;
+  ssl_certificate     /etc/ssl/guidelines.crt;
+  ssl_certificate_key /etc/ssl/guidelines.key;
+  client_max_body_size 200m;           # لرفع ملفات PDF الكبيرة من لوحة الإدارة
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header X-Content-Type-Options nosniff;
+  location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 300s;
+  }
+  # اختياري ويوصى به: حصر لوحة الإدارة بشبكة الوزارة الداخلية
+  # location /admin/ { allow 10.0.0.0/8; deny all; proxy_pass http://127.0.0.1:8080; proxy_set_header Host $host; proxy_set_header X-Forwarded-For $remote_addr; proxy_set_header X-Forwarded-Proto $scheme; }
+}
+```
+
+في IIS: استخدم Application Request Routing وURL Rewrite كوكيل عكسي إلى `http://127.0.0.1:8080`، مع تمرير الرأسين `X-Forwarded-For` و`X-Forwarded-Proto`، ورفع حد حجم الطلب إلى 200 ميغابايت.
+
+الخادم يعرّف أنواع الملفات (pdf وdocx وwoff2 وjs) بنفسه، فلا حاجة لإعداد MIME يدوي في هذا الخيار.
+
+**النسخ الاحتياطي:** انسخ يوميًا المجلدين `site/` و`server/data/` إلى مكان آخر. فهما يحويان كل ما تُعدّله لوحة الإدارة.
+
+### خيار الموقع الثابت فقط (كما في دليل التسليم الأصلي)
+
+يبقى هذا الخيار يعمل للموقع العام: يُنسخ محتوى المجلد `site/` كما هو إلى مجلد الموقع على الخادم (مثل `/var/www/guidelines` في Nginx/Apache أو `C:\inetpub\guidelines` في IIS)، والصفحة الافتراضية `index.html`، ولا حاجة لأي توجيه لأن التنقل داخل الموقع يتم بعلامة `#`. **لكن في هذا الخيار لا توجد لوحة إدارة ولا يستقبل الموقع النماذج** (يعرض النموذج رسالة تفيد بتعذر الإرسال). لذلك يُستعمل فقط إذا كانت النماذج ستُربط بنظام آخر. ويمكن عندها تشغيل لوحة الإدارة على جهاز داخلي (`start.bat`) ثم نسخ مجلد `site/` المحدَّث إلى الخادم الثابت بعد كل تعديل.
+
+إعدادات هذا الخيار:
+
+- تعريف أنواع الملفات على الخادم: pdf = application/pdf، docx = application/vnd.openxmlformats-officedocument.wordprocessingml.document، woff2 = font/woff2، js = text/javascript.
+- مثال Nginx:
+
+```
+server {
+  listen 443 ssl http2;
+  server_name guidelines.momah.gov.sa;
+  root /var/www/guidelines;          # محتوى المجلد site/
+  index index.html;
+  ssl_certificate     /etc/ssl/guidelines.crt;
+  ssl_certificate_key /etc/ssl/guidelines.key;
+  types { application/vnd.openxmlformats-officedocument.wordprocessingml.document docx; font/woff2 woff2; }
+  include mime.types;
+  gzip on; gzip_types text/css text/javascript application/javascript;
+  location ~* \.(pdf|docx|jpg|webp|woff2)$ { expires 7d; add_header Cache-Control "public"; }
+  location ~* \.(js|css)$ { expires 1h; }
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header X-Content-Type-Options nosniff;
+}
+```
+
+- IIS: إنشاء Site جديد يشير إلى المجلد `site/`، وربطه بالنطاق وشهادة HTTPS، وإضافة `.docx` و`.woff2` في MIME Types إن لم تكونا موجودتين.
+- خدمة سحابية للملفات الثابتة: أي خدمة «Static Website Hosting» تعمل (مثل حاويات التخزين مع CDN). تُرفع ملفات `site/` وتُضبط `index.html` صفحة رئيسية ويُربط النطاق، ويُفضّل مزوّد سحابي معتمد داخل المملكة.
+
+### اختبار ما بعد الرفع
+
+- تفتح الصفحة الرئيسية بالعربية، ويعمل زر تغيير اللغة إلى الإنجليزية.
+- المكتبة تعرض 16 دليلًا بأغلفتها، منها SD-01 «قيد الإعداد». لا يظهر أي قسم للمخططات ما دامت لا توجد مخططات.
+- الضغط على أي غلاف يعرض الملخص، و«عرض سريع» يفتح ملف PDF داخل البوابة مع الانتقال لرقم صفحة والتكبير.
+- أزرار التنزيل: PDF وWord، عربي في الواجهة العربية وإنجليزي في الإنجليزية.
+- البحث يعطي نتائج (مثال: «مستوى الخدمة» و«level of service»).
+- الموقع يعمل على الجوال، والرابط يبدأ بـ https.
+- عند تشغيل الخادم: يفتح `/admin/` ويقبل كلمة المرور؛ يُرسل نموذج ملاحظات تجريبي من صفحة دليل، فيظهر في تبويب «النماذج الواردة» برقم مرجعي؛ يُضاف دليل تجريبي بحالة «قيد الإعداد» ثم يُحذف.
+
+### العارض (pdf.js)
+
+على الرابط الرسمي يعرض الموقع ملفات PDF بمكتبة pdf.js، ويحمّلها حالياً من cdnjs.cloudflare.com. في بيئة حكومية يُفضّل استضافتها محلياً:
+
+- تنزيل pdf.js الإصدار 3.11.174 (الملفان `pdf.min.js` و`pdf.worker.min.js`) ووضعهما في `site/vendor/pdfjs/`.
+- إضافة السطر التالي في `index.html` قبل سطر `js/app.js`:
+
+```html
+<script>window.PORTAL_PDFJS="vendor/pdfjs/";</script>
+```
+
+عند فتح الموقع من الجهاز مباشرة (file://) يستخدم عارض PDF المدمج في المتصفح تلقائياً. (لوحة الإدارة تحمل نسختها المستقلة من pdf.js داخل `server/admin/vendor/`، فلا تتأثر بهذا الإعداد ولا تحتاج إلى الإنترنت. لا تضع هذه النسخة مكان نسخة العارض، فالإصداران مختلفان.)
+
+## تحديث دليل أو إضافة إصدار جديد
+
+**الطريقة الموصى بها: لوحة الإدارة.** افتح الدليل من الصفحة الرئيسية للوحة ثم «تعديل»، واستبدل ملف PDF أو Word واحفظ. تُحدَّث تلقائيًا الأغلفة والفصول ونصوص البحث وأحجام الملفات وعدد الصفحات. الملخصات والعناوين والمحاور والتواريخ تُعدَّل من النموذج نفسه (حقول ar وen)، والمسرد وقائمة التحديثات من تبويبيهما.
+
+**الطريقة اليدوية للدفعات الكبيرة (أدوات الاستشاري):** الحالة البسيطة (تعديل ملف دون تغيير عدد الصفحات أو الفصول) يكفي فيها استبدال الملف في `site/docs/` بنفس الاسم تماماً، مثل `DM-01-ar.pdf` و`DM-01-ar.docx`، لكن حجم الملف المعروض في الموقع لا يتحدّث إلا من لوحة الإدارة أو `gen_data.py`. الحالة الكاملة (إعادة توليد الأغلفة والفصول ونصوص البحث):
+
+| الخطوة | الأمر / الإجراء |
 |---|---|
-| `site/index.html` | two lines: load `js/drawings.js` and `js/updates.js` |
-| `site/js/app.js` | new code, marked `ADDED` (drawings pages and nav link, forms hookup, view switch, pager, title bar), plus about two dozen existing lines extended in place to call it. Output for the current 16 manuals is identical (checked page by page, Arabic and English). Three small robustness changes with no effect on current data: download buttons skip a missing Word file, the “read” button opens the edition that exists, search uses the edition that exists. |
-| `site/css/portal.css` | one block appended at the end |
-| `site/js/drawings.js`, `site/js/updates.js` | new: drawings (empty until the admin adds one) and the update log (seeded with the delivered five entries) |
-| `tools/gen_data.py` | made safe to run next to the admin (see above) |
-| `server/`, `README.md`, `package.json`, `start.*` | new |
+| 1. تجهيز مجلد عمل | إنشاء المجلدات `src` و`pdf` و`log`، ونسخ `site` بجوارها. وضع ملفات Word باسم `<الرمز>-<اللغة>.docx` في `src` (مثل `GL-02-ar.docx`). |
+| 2. تثبيت المتطلبات | LibreOffice مع libreoffice-math (بدونها تظهر المعادلات فارغة)، وPython 3 مع pymupdf. |
+| 3. تصدير PDF | `bash tools/export_pdf.sh src/GL-02-ar.docx` — ويمكن التصدير من Word مباشرة بدلاً منه. |
+| 4. توليد البيانات | `python3 tools/gen_data.py <مجلد العمل> [--only GL-02 DM-01] [--date 2026-12-20]` — يحدّث docs وcovers وtext وjs/data.js للأدلة التي وُجدت لها مصادر فقط. |
+| 5. الرفع | عند تشغيل الخادم: انسخ الملفات الناتجة إلى `site/` على الخادم. في خيار الموقع الثابت: رفع الملفات المتغيرة فقط من `site/`. |
 
-`changes-to-their-files.patch` shows the exact edits to their three files.
+ملاحظات على `gen_data.py` بعد إضافة لوحة الإدارة:
+
+- لا يمسّ ما عُدِّل من لوحة الإدارة (العناوين والملخصات والحالة والمحاور والمسرد وسجل التحديثات والمخططات)، ولا يحذف ملفات ليس له مصدر لها.
+- لا ينشئ أدلة جديدة: أضِف الدليل الجديد من لوحة الإدارة أولًا، ثم يمكن توليد ملفاته. وإن وجد ملفات لرمز غير موجود في `data.js` فإنه يحذّر ويتخطاه.
+- استعمل أداة واحدة للدليل الواحد في كل مرة: إعادة التشغيل على دليل تعيد كتابة ملفاته وغلافه ونصوص بحثه.
+- إذا توقف LibreOffice عند ملف عربي (يحدث مع الفقرات الممدودة بالكشيدة)، استخدم: `python3 tools/nojust.py src/X-ar.docx src/X-ar.docx` ثم أعد التصدير. التصدير من Microsoft Word لا يحتاج هذه الخطوة.
+- نص البحث العربي المستخرج بلوحة الإدارة (PDF.js) يطابق نص PyMuPDF مع فروق طفيفة في ترتيب القراءة. النص الإنجليزي متطابق.
+
+تاريخ «آخر تحديث» يتبع الآن أحدث بند في سجل التحديثات (تبويب «التحديثات»)، ولم تعد قائمة التحديثات تُعدَّل داخل `app.js`.
+
+## ما يلزم للتشغيل الرسمي (خارج نطاق هذه الحزمة)
+
+حالة البنود التي ذكرها دليل التسليم الأصلي بعد إضافة لوحة الإدارة:
+
+- **النماذج:** نموذجا ملاحظات الأدلة والتواصل صارا يصلان إلى صندوق لوحة الإدارة (لا يُرسل بريد، فلا يصل تنبيه تلقائي: يلزم ربط البريد الرسمي إن أُريد). **نموذج الاشتراك في التنبيهات لا يزال تجريبيًا:** يعرض رسالة تأكيد دون حفظ العنوان أو إرسال أي بريد، ويحتاج إلى ربط بنظام البريد الرسمي، وإلا يُخفى قسمه.
+- **لوحة الإدارة:** موجودة الآن، لكنها بكلمة مرور واحدة مشتركة ودون صلاحيات فردية أو سجل تعديلات، بينما طلب الدليل الأصلي صلاحيات فردية وسجل تعديلات. يلزم تقييد الوصول إليها بشبكة الوزارة، ويبقى الربط بنفاذ وتعدد المستخدمين من مهام الاستشاري.
+- **الدخول الموحّد:** عبر نفاذ إن لزم تقييد بعض المحتوى، ولم يُنفَّذ.
+- **الإحصاءات:** أداة قياس زيارات وتنزيلات متوافقة مع سياسة الخصوصية، ولم تُنفَّذ.
+- **الأمن:** HTTPS إلزامي، ورؤوس CSP وHSTS تُضبط في الوكيل العكسي (الخادم لا يضيف CSP ولا HSTS)، وفحص ثغرات قبل الإطلاق، واستضافة داخل المملكة.
+- **إتاحة الوصول:** ملفات PDF موسومة (Tagged PDF) لقارئات الشاشة.
+- **استضافة داخل المملكة** على gov.sa.
+
+## ما الذي تغيّر في ملفات الموقع المسلَّمة
+
+للتفصيل الكامل لكل ما أُضيف (الواجهة، الملاحظات الخاصة، لوحة الإدارة، المخططات) انظر الملف المستقل `التغييرات_عن_النسخة_المسلمة.md`.
+
+| الملف | التغيير |
+|---|---|
+| `site/index.html` | سطران: تحميل `js/drawings.js` و`js/updates.js` |
+| `site/js/app.js` | كود جديد عليه علامة `ADDED` (صفحات المخططات ورابطها، ربط النماذج، تبديل العرض، السابق/التالي، شريط العنوان، قراءة التحديثات من `updates.js`)، مع توسيع نحو عشرين سطرًا قائمًا في مكانها لاستدعائه. مخرجات الأدلة الـ16 الحالية مطابقة تمامًا (قورنت صفحةً صفحة بالعربية والإنجليزية). وثلاثة تحسينات صغيرة لا أثر لها على البيانات الحالية: أزرار التنزيل تتخطى ملف Word غير الموجود، وزر «قراءة» يفتح النسخة الموجودة، والبحث يستعمل النسخة الموجودة. وأُزيلت عبارة «لا تُرسل البيانات إلى أي خادم» من النماذج، وإذا تعذّر الاتصال بالخادم تظهر رسالة تعذّر الإرسال. |
+| `site/css/portal.css` | كتلة واحدة مضافة في آخر الملف |
+| `site/js/data.js` | لم يتغير شكله. تكتب فيه لوحة الإدارة بالصيغة نفسها التي يكتبها `gen_data.py` |
+| `site/js/drawings.js`، `site/js/updates.js` | جديدان: المخططات (فارغ حتى تُضاف) وسجل التحديثات (يحوي البنود الخمسة المسلَّمة) |
+| `tools/gen_data.py` | أصبح آمنًا للتشغيل بجانب لوحة الإدارة (انظر أعلاه). بقية الأدوات كما هي |
+| `site/README.md` | دُمج في هذا الملف وأُزيل من مجلد `site/` حتى لا يُقدَّم للعموم مع الموقع |
+| `server/`، `package.json`، `start.sh`، `start.bat`، `.gitignore` | جديدة |
+
+## تنبيهات
+
+- لا يُحذف شيء من الموقع المسلَّم، ويعمل الموقع العام وحده بفتح `site/index.html` كما كان.
+- ملفات `site/docs/` كبيرة (نحو 414 ميغابايت): تأكد من مساحة القرص وحد رفع الملفات في الوكيل العكسي.
+- في أي استضافة تمسح قرص الحاوية عند إعادة التشغيل لا تبقى تعديلات لوحة الإدارة إلا باستعمال `DATA_DIR` مع قرص دائم، أو أخذ نسخة من `site/` و`server/data/` بعد كل تعديل.
+- المحتوى المُدار (الأدلة والمخططات والمسرد والتحديثات) يُعدَّل من لوحة الإدارة. الأجزاء التالية ما زالت في الكود وليست في اللوحة: أوصاف المحاور، والأسئلة الشائعة، وصفحة المساعدة، والصفحات القانونية (`app.js`).
