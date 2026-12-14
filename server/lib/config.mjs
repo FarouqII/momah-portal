@@ -6,7 +6,7 @@ export const REPO_SITE = path.join(ROOT, "site");
 // DATA_DIR = a permanent disk (e.g. a Railway Volume). Unset: everything stays in the project folder as before.
 export const VOLUME = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : "";
 export const SITE = VOLUME ? path.join(VOLUME, "site") : REPO_SITE;                    // what is served and edited
-export const DATA = VOLUME ? path.join(VOLUME, "data") : path.join(ROOT, "server", "data");   // password hash, messages, settings, backups, trash
+export const DATA = process.env.STATE_DIR ? path.resolve(process.env.STATE_DIR) : VOLUME ? path.join(VOLUME, "data") : path.join(ROOT, "server", "data");
 export const ADMIN_DIR = path.join(ROOT, "server", "admin");
 
 // Settings come from environment variables so nothing needs editing in code.
