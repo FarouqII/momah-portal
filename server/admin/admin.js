@@ -93,11 +93,17 @@ const STR = {
     e_pdf_failed: "تعذرت قراءة ملف PDF هنا. تأكد أنه يُفتح بشكل طبيعي.", e_generic: "حدث خطأ. حاول مرة أخرى."
   }
 };
-Object.assign(STR.en, {"pg_manuals": "Manuals", "pg_manuals_p": "All technical guidelines, grouped by axis like the portal. Search, edit, or add a new one.", "pg_drawings": "Drawings", "pg_drawings_p": "Drawing sets and their source files. They appear on the portal only once one is added.", "pg_glossary": "Glossary", "pg_glossary_p": "Terms shown on the portal's glossary page, in alphabetical order.", "pg_updates": "Updates", "pg_updates_p": "The update log shown on the portal's home page and Updates page, newest first.", "pg_forms": "Messages", "pg_forms_p": "Comments on guidelines and contact messages sent from the portal.", "search_ph": "Search by code or name", "search": "Search", "st_manuals": "Manuals", "st_drawings": "Drawings", "st_terms": "Glossary terms", "st_new": "New messages", "f_all": "All", "n_shown": "{n} of {m} shown", "no_match": "Nothing matches this search.", "cm_label": "Accept comments", "cm_hint": "When off, visitors can't send new comments on this guideline.", "cm_closed_all": "New comments are closed on every guideline.", "set_t": "Accepting new messages", "set_p": "Turn a switch off to stop new messages arriving. Messages already received stay in the inbox below.", "set_feedback": "Guideline comments", "set_feedback_h": "Closing this stops comments on every guideline. To close one guideline only, use its switch on the Manuals page ({n} closed now).", "set_contact": "Contact messages", "set_contact_h": "The form on the portal's Help page.", "add_btn": "Add", "add_q": "What do you want to add?"});
-Object.assign(STR.ar, {"pg_manuals": "الأدلة", "pg_manuals_p": "جميع الأدلة الفنية، مجمّعة حسب المحور كما في البوابة. ابحث، عدّل، أو أضف دليلًا جديدًا.", "pg_drawings": "المخططات", "pg_drawings_p": "مجموعات المخططات وملفاتها الأصلية. لا تظهر في البوابة إلا بعد إضافة أول مخطط.", "pg_glossary": "المسرد", "pg_glossary_p": "المصطلحات المعروضة في صفحة المسرد بالبوابة، مرتّبة أبجديًا.", "pg_updates": "التحديثات", "pg_updates_p": "سجل التحديثات المعروض في الصفحة الرئيسية وصفحة التحديثات، الأحدث أولًا.", "pg_forms": "الرسائل", "pg_forms_p": "الملاحظات على الأدلة ورسائل التواصل الواردة من البوابة.", "search_ph": "ابحث بالرمز أو الاسم", "search": "بحث", "st_manuals": "دليلًا", "st_drawings": "مجموعة مخططات", "st_terms": "مصطلحًا", "st_new": "رسائل جديدة", "f_all": "الكل", "n_shown": "عرض {n} من {m}", "no_match": "لا توجد نتائج مطابقة.", "cm_label": "استقبال الملاحظات", "cm_hint": "عند الإيقاف لا يستطيع الزوار إرسال ملاحظات جديدة على هذا الدليل.", "cm_closed_all": "استقبال الملاحظات الجديدة متوقف على جميع الأدلة.", "set_t": "استقبال الرسائل الجديدة", "set_p": "أوقف المفتاح لمنع وصول رسائل جديدة. الرسائل المستلمة سابقًا تبقى في الصندوق أدناه.", "set_feedback": "ملاحظات الأدلة", "set_feedback_h": "إيقافه يمنع الملاحظات على جميع الأدلة. لإيقاف دليل واحد فقط استخدم مفتاحه في صفحة الأدلة (المغلق الآن: {n}).", "set_contact": "رسائل التواصل", "set_contact_h": "النموذج في صفحة المساعدة بالبوابة.", "add_btn": "إضافة", "add_q": "ماذا تريد أن تضيف؟"});
+Object.assign(STR.en, {"cover_replace": "Cover image", "cover_hint": "Optional. Replaces the cover taken from the PDF. Use a portrait image (like a page), PNG, JPG or WebP.", "e_cover_bad": "That image could not be read.", "e_cover_need_pdf": "Add the PDF for this edition first; the cover belongs to it.", "add_btn": "Add", "add_q": "What do you want to add?", "pg_manuals": "Manuals", "pg_manuals_p": "All technical guidelines, grouped by axis like the portal. Search, edit, or add a new one.", "pg_drawings": "Drawings", "pg_drawings_p": "Drawing sets and their source files. They appear on the portal only once one is added.", "pg_glossary": "Glossary", "pg_glossary_p": "Terms shown on the portal's glossary page, in alphabetical order.", "pg_updates": "Updates", "pg_updates_p": "The update log shown on the portal's home page and Updates page, newest first.", "pg_forms": "Messages", "pg_forms_p": "Comments on guidelines and contact messages sent from the portal.", "search_ph": "Search by code or name", "search": "Search", "st_manuals": "Manuals", "st_drawings": "Drawings", "st_terms": "Glossary terms", "st_new": "New messages", "f_all": "All", "n_shown": "{n} of {m} shown", "no_match": "Nothing matches this search.", "cm_label": "Accept comments", "cm_hint": "When off, visitors can't send new comments on this guideline.", "cm_closed_all": "New comments are closed on every guideline.", "set_t": "Accepting new messages", "set_p": "Turn a switch off to stop new messages arriving. Messages already received stay in the inbox below.", "set_feedback": "Guideline comments", "set_feedback_h": "Closing this stops comments on every guideline. To close one guideline only, use its switch on the Manuals page ({n} closed now).", "set_contact": "Contact messages", "set_contact_h": "The form on the portal's Help page."});
+Object.assign(STR.ar, {"cover_replace": "صورة الغلاف", "cover_hint": "اختياري. تستبدل الغلاف المأخوذ من ملف PDF. استخدم صورة طولية (مثل صفحة) بصيغة PNG أو JPG أو WebP.", "e_cover_bad": "تعذّرت قراءة الصورة.", "e_cover_need_pdf": "أضف ملف PDF لهذه النسخة أولًا؛ فالغلاف تابع له.", "add_btn": "إضافة", "add_q": "ماذا تريد أن تضيف؟", "pg_manuals": "الأدلة", "pg_manuals_p": "جميع الأدلة الفنية، مجمّعة حسب المحور كما في البوابة. ابحث، عدّل، أو أضف دليلًا جديدًا.", "pg_drawings": "المخططات", "pg_drawings_p": "مجموعات المخططات وملفاتها الأصلية. لا تظهر في البوابة إلا بعد إضافة أول مخطط.", "pg_glossary": "المسرد", "pg_glossary_p": "المصطلحات المعروضة في صفحة المسرد بالبوابة، مرتّبة أبجديًا.", "pg_updates": "التحديثات", "pg_updates_p": "سجل التحديثات المعروض في الصفحة الرئيسية وصفحة التحديثات، الأحدث أولًا.", "pg_forms": "الرسائل", "pg_forms_p": "الملاحظات على الأدلة ورسائل التواصل الواردة من البوابة.", "search_ph": "ابحث بالرمز أو الاسم", "search": "بحث", "st_manuals": "دليلًا", "st_drawings": "مجموعة مخططات", "st_terms": "مصطلحًا", "st_new": "رسائل جديدة", "f_all": "الكل", "n_shown": "عرض {n} من {m}", "no_match": "لا توجد نتائج مطابقة.", "cm_label": "استقبال الملاحظات", "cm_hint": "عند الإيقاف لا يستطيع الزوار إرسال ملاحظات جديدة على هذا الدليل.", "cm_closed_all": "استقبال الملاحظات الجديدة متوقف على جميع الأدلة.", "set_t": "استقبال الرسائل الجديدة", "set_p": "أوقف المفتاح لمنع وصول رسائل جديدة. الرسائل المستلمة سابقًا تبقى في الصندوق أدناه.", "set_feedback": "ملاحظات الأدلة", "set_feedback_h": "إيقافه يمنع الملاحظات على جميع الأدلة. لإيقاف دليل واحد فقط استخدم مفتاحه في صفحة الأدلة (المغلق الآن: {n}).", "set_contact": "رسائل التواصل", "set_contact_h": "النموذج في صفحة المساعدة بالبوابة."});
+Object.assign(STR.en, {"t_users": "Users", "t_activity": "Activity", "account": "My account", "role_owner": "Owner", "role_admin": "Admin", "login_user": "Username", "pg_users": "Admin users", "pg_users_p": "Create admin users and choose what each may do.", "pg_activity": "Activity log", "pg_activity_p": "Who did what, and when. The latest 300 actions.", "pg_account": "My account", "pg_account_p": "Change your password.", "us_add": "Add a user", "us_edit": "Edit user", "us_username": "Username", "us_username_hint": "3 to 32 letters, digits, dot, dash or underscore. It cannot be changed later.", "us_name": "Full name", "us_temp": "Temporary password", "us_temp_hint": "At least 8 characters. The user must choose their own at first sign-in.", "us_perms": "What this user may do", "lv_view": "View", "lv_edit": "Add / edit", "lv_delete": "Delete", "us_role": "Role", "us_status": "Status", "us_active": "Active", "us_disabled": "Disabled", "us_last": "Last sign-in", "us_never": "Never", "us_disable": "Disable this user", "us_enable": "Enable this user", "us_reset": "Set a new temporary password", "us_reset_hint": "The user is signed out and must choose their own password at the next sign-in.", "us_reset_btn": "Set password", "us_delete": "Delete this user", "us_delete_confirm": "Delete the user {u}? This cannot be undone.", "us_saved": "Saved.", "us_owner_note": "The owner has every right. To replace the owner, run on the server: node server/server.mjs --reset-owner", "us_hint": "Only the owner sees this page. Changes to rights take effect immediately.", "us_none": "No admin users yet.", "act_when": "When", "act_user": "User", "act_action": "Action", "act_target": "Details", "act_ip": "From", "act_none": "Nothing recorded yet.", "acc_current": "Current password", "acc_new": "New password", "acc_repeat": "Repeat the new password", "acc_save": "Change password", "acc_done": "Password changed.", "acc_forced": "Your password was set by the owner. Choose your own to continue.", "acc_env": "The owner's password is set on the server (ADMIN_PASSWORD) and cannot be changed here.", "acc_mismatch": "The two passwords do not match.", "e_no_permission": "You do not have permission for this.", "e_must_change": "Choose your own password first.", "e_weak_password": "Use at least 8 characters.", "e_bad_username": "Use 3 to 32 letters, digits, dot, dash or underscore.", "e_username_taken": "This username is already used.", "e_owner_locked": "The owner account cannot be changed here.", "e_bad_current": "The current password is incorrect.", "e_same_password": "Choose a password different from the current one.", "e_env_managed": "This password is set on the server.", "ac_login": "Signed in", "ac_login_failed": "Failed sign-in", "ac_logout": "Signed out", "ac_manual_save": "Saved a manual", "ac_manual_delete": "Deleted a manual", "ac_drawing_save": "Saved a drawing", "ac_drawing_delete": "Deleted a drawing", "ac_glossary_save": "Saved a term", "ac_glossary_delete": "Deleted a term", "ac_updates_save": "Saved an update", "ac_updates_delete": "Deleted an update", "ac_settings_save": "Changed form switches", "ac_forms_patch": "Updated a message", "ac_forms_delete": "Deleted a message", "ac_user_create": "Created a user", "ac_user_update": "Updated a user", "ac_user_permissions": "Changed rights", "ac_user_password_reset": "Reset a password", "ac_user_delete": "Deleted a user", "ac_account_password": "Changed own password", "ac_owner_reset": "Owner replaced (server)", "ac_owner_password": "Owner password set (server)"});
+Object.assign(STR.ar, {"t_users": "المستخدمون", "t_activity": "سجل النشاط", "account": "حسابي", "role_owner": "المالك", "role_admin": "مشرف", "login_user": "اسم المستخدم", "pg_users": "مستخدمو الإدارة", "pg_users_p": "أنشئ مستخدمين للإدارة وحدّد ما يحق لكل منهم.", "pg_activity": "سجل النشاط", "pg_activity_p": "من فعل ماذا ومتى. آخر 300 إجراء.", "pg_account": "حسابي", "pg_account_p": "تغيير كلمة المرور.", "us_add": "إضافة مستخدم", "us_edit": "تعديل المستخدم", "us_username": "اسم المستخدم", "us_username_hint": "من 3 إلى 32 حرفًا أو رقمًا أو نقطة أو شرطة. لا يمكن تغييره لاحقًا.", "us_name": "الاسم الكامل", "us_temp": "كلمة مرور مؤقتة", "us_temp_hint": "8 أحرف على الأقل. يختار المستخدم كلمته الخاصة عند أول دخول.", "us_perms": "ما الذي يحق لهذا المستخدم", "lv_view": "عرض", "lv_edit": "إضافة / تعديل", "lv_delete": "حذف", "us_role": "الدور", "us_status": "الحالة", "us_active": "فعّال", "us_disabled": "موقوف", "us_last": "آخر دخول", "us_never": "لم يدخل بعد", "us_disable": "إيقاف هذا المستخدم", "us_enable": "تفعيل هذا المستخدم", "us_reset": "تعيين كلمة مرور مؤقتة جديدة", "us_reset_hint": "يُسجَّل خروج المستخدم ويختار كلمته الخاصة عند الدخول التالي.", "us_reset_btn": "تعيين كلمة المرور", "us_delete": "حذف هذا المستخدم", "us_delete_confirm": "حذف المستخدم {u}؟ لا يمكن التراجع.", "us_saved": "تم الحفظ.", "us_owner_note": "للمالك كل الصلاحيات. لاستبدال المالك نفّذ على الخادم: node server/server.mjs --reset-owner", "us_hint": "هذه الصفحة للمالك وحده. تسري تغييرات الصلاحيات فورًا.", "us_none": "لا يوجد مستخدمون بعد.", "act_when": "الوقت", "act_user": "المستخدم", "act_action": "الإجراء", "act_target": "التفاصيل", "act_ip": "من", "act_none": "لا شيء مسجّل بعد.", "acc_current": "كلمة المرور الحالية", "acc_new": "كلمة المرور الجديدة", "acc_repeat": "أعد كتابة كلمة المرور الجديدة", "acc_save": "تغيير كلمة المرور", "acc_done": "تم تغيير كلمة المرور.", "acc_forced": "عيّن المالك كلمة مرورك. اختر كلمة خاصة بك للمتابعة.", "acc_env": "كلمة مرور المالك مضبوطة على الخادم (ADMIN_PASSWORD) ولا تُغيَّر من هنا.", "acc_mismatch": "كلمتا المرور غير متطابقتين.", "e_no_permission": "ليست لديك صلاحية لهذا الإجراء.", "e_must_change": "اختر كلمة مرورك الخاصة أولًا.", "e_weak_password": "استخدم 8 أحرف على الأقل.", "e_bad_username": "استخدم من 3 إلى 32 حرفًا أو رقمًا أو نقطة أو شرطة.", "e_username_taken": "اسم المستخدم مستخدم مسبقًا.", "e_owner_locked": "لا يمكن تغيير حساب المالك من هنا.", "e_bad_current": "كلمة المرور الحالية غير صحيحة.", "e_same_password": "اختر كلمة مرور تختلف عن الحالية.", "e_env_managed": "كلمة المرور هذه مضبوطة على الخادم.", "ac_login": "دخول", "ac_login_failed": "محاولة دخول فاشلة", "ac_logout": "خروج", "ac_manual_save": "حفظ دليل", "ac_manual_delete": "حذف دليل", "ac_drawing_save": "حفظ مخطط", "ac_drawing_delete": "حذف مخطط", "ac_glossary_save": "حفظ مصطلح", "ac_glossary_delete": "حذف مصطلح", "ac_updates_save": "حفظ تحديث", "ac_updates_delete": "حذف تحديث", "ac_settings_save": "تغيير مفاتيح النماذج", "ac_forms_patch": "تحديث رسالة", "ac_forms_delete": "حذف رسالة", "ac_user_create": "إنشاء مستخدم", "ac_user_update": "تحديث مستخدم", "ac_user_permissions": "تغيير صلاحيات", "ac_user_password_reset": "إعادة تعيين كلمة مرور", "ac_user_delete": "حذف مستخدم", "ac_account_password": "تغيير كلمة المرور", "ac_owner_reset": "استبدال المالك (الخادم)", "ac_owner_password": "تعيين كلمة مرور المالك (الخادم)"});
 const sl = (() => { try { return localStorage.getItem("gp-lang") || localStorage.getItem("admin-lang"); } catch { return null; } })();
 let lang = sl === "ar" ? "ar" : "en"; // same key as the portal, so the language carries across
 let authed = false;
+let me = null;
+const isOwner = () => me?.role === "owner";
+const LV = ["view", "edit", "delete"], AREAS5 = ["manuals", "drawings", "glossary", "updates", "forms"];
+const canUI = (a, l) => Boolean(me && (me.role === "owner" || me.perms?.[a]?.includes(l)));
 const t = (k, v = {}) => { let s = STR[lang][k] ?? STR.en[k] ?? k; for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (s, r = document) => r.querySelector(s);
@@ -125,36 +131,43 @@ async function upload(kind, file) {
 function chrome() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   $("#ttl").textContent = t("title"); $("#sub-ttl").textContent = t("sub"); $("#brand").title = t("title"); $("#lang-btn").textContent = t("lang"); $("#logout-btn").textContent = t(authed ? "logout" : "sign_in");
+  const w = $("#who"), ab = $("#acct-btn"); if (w && ab) { w.hidden = ab.hidden = !authed || !me; if (me) { w.textContent = (me.name || me.username) + " · " + t("role_" + me.role); ab.textContent = t("account"); } }
   document.title = t("title");
 }
 $("#lang-btn").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("gp-lang", lang); } catch {} chrome(); route(); });
-$("#logout-btn").addEventListener("click", async () => { if (!authed) { const p = $("#pw"); if (p) p.focus(); return; } await api("POST", "logout").catch(() => {}); showLogin(); });
+$("#logout-btn").addEventListener("click", async () => { if (!authed) { const p = $("#un"); if (p) p.focus(); return; } await api("POST", "logout").catch(() => {}); showLogin(); });
 
 // ---------- sign in ----------
-async function showLogin(msg = "") {
-  authed = false; chrome();
-  app.innerHTML = `<form class="card login" id="lf"><h1>${esc(t("login_title"))}</h1><label for="pw">${esc(t("password"))}</label><input id="pw" type="password" autocomplete="current-password" required>${msg ? `<div class="msg err">${esc(msg)}</div>` : ""}<div class="actions"><button class="btn">${esc(t("sign_in"))}</button></div></form>`;
-  $("#pw").focus();
+async function showLogin(msg = "", user = "") {
+  authed = false; me = null; chrome();
+  app.innerHTML = `<form class="card login" id="lf"><h1>${esc(t("login_title"))}</h1><label for="un">${esc(t("login_user"))}</label><input id="un" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(user)}" required><label for="pw">${esc(t("password"))}</label><input id="pw" type="password" autocomplete="current-password" required>${msg ? `<div class="msg err">${esc(msg)}</div>` : ""}<div class="actions"><button class="btn">${esc(t("sign_in"))}</button></div></form>`;
+  ($("#un").value ? $("#pw") : $("#un")).focus();
   $("#lf").addEventListener("submit", async (e) => {
     e.preventDefault();
-    try { await api("POST", "login", { password: $("#pw").value }); route(); } catch (x) { showLogin(errText(x)); }
+    try { await api("POST", "login", { username: $("#un").value, password: $("#pw").value }); route(); } catch (x) { showLogin(errText(x), $("#un").value); }
   });
 }
 
 // ---------- routing: #manuals | #drawings | #forms | #edit/manual/CODE | #new/drawing ----------
 let data = { manuals: [], drawings: [] };
-let seq = 0;
+let seq = 0; // newest navigation wins; slower, older ones are dropped
 async function route() {
   const n = ++seq;
   chrome();
   let s; try { s = await (await fetch("/api/session")).json(); } catch { s = {}; }
   if (n !== seq) return;
   if (!s.authenticated) return showLogin();
-  authed = true; chrome();
+  authed = true; me = s.user; chrome();
+  if (me.mustChange) return accountView(true);
   const fresh = await api("GET", "data");
   if (n !== seq) return;
   data = fresh;
-  const [view, a, b] = (location.hash || "#manuals").slice(1).split("/");
+  let [view, a, b] = (location.hash || "").slice(1).split("/");
+  const SEC = ["manuals", "drawings", "glossary", "updates", "forms"];
+  if (!view || (SEC.includes(view) && !canUI(view, "view"))) { const f = SEC.find((x) => canUI(x, "view")); view = f || (isOwner() ? "users" : "account"); if (view !== (location.hash || "").slice(1)) history.replaceState(null, "", "#" + view); }
+  if (view === "account") return accountView(false);
+  if (view === "users" && isOwner()) return a ? userForm(a === "new" ? null : a) : usersView();
+  if (view === "activity" && isOwner()) return activityView();
   if ((view === "edit" || view === "new") && (a === "term" || a === "update")) return (a === "term" ? termForm : updateForm)(view === "edit" ? Number(b) : null);
   if (view === "edit" || view === "new") return form(a, view === "edit" ? decodeURIComponent(b || "") : null);
   if (view === "glossary") return glossaryView();
@@ -172,7 +185,10 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[ً-ٰٟ]/g, "").repl
 
 function navBar(cur, newForms = 0) {
   const l = (id, label, extra = "") => `<a href="#${id}"${cur === id ? ' aria-current="page"' : ""}>${esc(label)}${extra}</a>`;
-  return `<nav class="subnav" aria-label="${esc(t("title"))}"><div class="wrap">${l("manuals", t("t_manuals"))}${l("drawings", t("t_drawings"))}${l("glossary", t("t_glossary"))}${l("updates", t("t_updates"))}${l("forms", t("t_forms"), newForms ? `<span class="badge">${newForms}</span>` : "")}</div></nav>`;
+  const items = ["manuals", "drawings", "glossary", "updates"].filter((x) => canUI(x, "view")).map((x) => l(x, t("t_" + x)));
+  if (canUI("forms", "view")) items.push(l("forms", t("t_forms"), newForms ? `<span class="badge">${newForms}</span>` : ""));
+  if (isOwner()) items.push(l("users", t("t_users")), l("activity", t("t_activity")));
+  return `<nav class="subnav" aria-label="${esc(t("title"))}"><div class="wrap">${items.join("")}</div></nav>`;
 }
 function tabs(cur, newForms = 0) {
   return `<section class="hero lite"><div class="wrap"><h1>${esc(t("pg_" + cur))}</h1><p>${esc(t("pg_" + cur + "_p"))}</p></div></section>${navBar(cur, newForms)}`;
@@ -210,8 +226,8 @@ async function listView(kind) {
   const prep = items.filter((d) => d.status === "prep").length;
   const stat = (n, label, href) => `<a class="stat" href="${href}"><b>${n}</b><span>${esc(label)}</span></a>`;
   app.innerHTML = `<section class="hero"><div class="wrap hero-in"><div><h1>${esc(t(isM ? "pg_manuals" : "pg_drawings"))}</h1><p>${esc(t(isM ? "pg_manuals_p" : "pg_drawings_p"))}</p>
-  <form class="bigsearch" id="qf" role="search"><input id="q" type="search" autocomplete="off" placeholder="${esc(t("search_ph"))}" value="${esc(docQ)}"><button type="submit" aria-label="${esc(t("search"))}">${SEARCH_SVG}</button></form>
-  <div class="addmenu"><button type="button" class="btn add" id="addbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="addlist">+ ${esc(t("add_btn"))}</button><ul id="addlist" role="menu" hidden><li class="lbl" role="presentation">${esc(t("add_q"))}</li><li role="none"><a role="menuitem" href="#new/manual">${esc(t("add_manual"))}</a></li><li role="none"><a role="menuitem" href="#new/drawing">${esc(t("add_drawing"))}</a></li></ul></div>
+  <form class="bigsearch" id="qf" role="search"><label class="sr" for="q">${esc(t("search_ph"))}</label><input id="q" type="search" autocomplete="off" placeholder="${esc(t("search_ph"))}" value="${esc(docQ)}"><button type="submit" aria-label="${esc(t("search"))}">${SEARCH_SVG}</button></form>
+  <div class="addmenu"><button type="button" class="btn add" id="addbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="addlist">+ ${esc(t("add_btn"))}</button><ul id="addlist" role="menu" hidden><li class="lbl" role="presentation">${esc(t("add_q"))}</li><li role="none"><a role="menuitem" href="#new/manual">${esc(t("add_manual"))}</a></li><li role="none"><a role="menuitem" href="#new/drawing">${esc(t("add_drawing"))}</a></li></ul></div></div>
   <div class="stats">${stat(data.manuals.length, t("st_manuals"), "#manuals")}${stat(data.drawings.length, t("st_drawings"), "#drawings")}${stat((data.glossary || []).length, t("st_terms"), "#glossary")}${stat(newForms, t("st_new"), "#forms")}</div></div></section>${navBar(kind, newForms)}
   ${cfg.feedback ? "" : `<div class="msg warn">${esc(t("cm_closed_all"))} <a href="#forms">${esc(t("t_forms"))}</a></div>`}
   <div class="filters"><div class="chipset" role="group" aria-label="${esc(t("c_status"))}">${[["", t("f_all")], ["rd", t("s_rd")], ["ok", t("s_ok")], ["prep", t("s_prep")]].map(([v, l]) => `<button type="button" data-st="${v}" aria-pressed="${docSt === v}">${esc(l)}</button>`).join("")}</div><span class="count" id="cnt" aria-live="polite"></span></div>
@@ -230,7 +246,7 @@ async function listView(kind) {
       return `<section class="axsec" aria-labelledby="ax-${a}"><header><span class="axcirc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AXI[a]}</svg></span><h2 id="ax-${a}">${esc(t("ax_" + a))}</h2><span class="n">${ds.length}</span></header><div class="dgrid">${ds.map((d) => dcard(d, cfg, true)).join("")}</div></section>`;
     }).join("");
   };
-    const ab = $("#addbtn"), al = $("#addlist");
+  const ab = $("#addbtn"), al = $("#addlist");
   const shut = () => { al.hidden = true; ab.setAttribute("aria-expanded", "false"); };
   ab.addEventListener("click", (e) => { e.stopPropagation(); al.hidden = !al.hidden; ab.setAttribute("aria-expanded", String(!al.hidden)); if (!al.hidden) al.querySelector("a").focus(); });
   al.addEventListener("keydown", (e) => { const l = [...al.querySelectorAll("a")], i = l.indexOf(document.activeElement); if (e.key === "ArrowDown") { e.preventDefault(); l[(i + 1) % l.length].focus(); } else if (e.key === "ArrowUp") { e.preventDefault(); l[(i + l.length - 1) % l.length].focus(); } else if (e.key === "Escape") { shut(); ab.focus(); } });
@@ -273,6 +289,7 @@ function editionFields(L, rec, kind) {
   return `<fieldset class="ed"><legend>${esc(t("ed_" + L))}</legend>
   <label for="f-${L}-pdf">${esc(t("pdf"))} <small>${esc(t("pdf_hint"))}</small></label>${cur("pdf")}<input id="f-${L}-pdf" type="file" accept=".pdf,application/pdf">
   ${f.cover ? `<img class="thumb" src="/${esc(f.cover)}" alt="">` : ""}<div class="hint" id="info-${L}"></div>
+  <label for="f-${L}-cov">${esc(t("cover_replace"))} <small>${esc(t("cover_hint"))}</small></label><input id="f-${L}-cov" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint" id="cov-${L}"></div>
   ${kind === "manual" ? `<label for="f-${L}-docx">${esc(t("docx"))}</label>${cur("docx")}<input id="f-${L}-docx" type="file" accept=".docx,.doc">` : ""}</fieldset>`;
 }
 
@@ -308,6 +325,21 @@ async function form(kind, code) {
   };
   drawList();
   $("#addf")?.addEventListener("change", (e) => { for (const f of e.target.files) files.push({ name: f.name, size: f.size, _file: f }); e.target.value = ""; drawList(); });
+
+  // a cover picked by hand: turned into a JPEG here, saved into the covers folder by the server
+  const customCover = {};
+  const toJpeg = (file, maxW = 800) => new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, maxW / img.naturalWidth), c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.85)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("image")); };
+    img.src = url;
+  });
+  for (const L of ["ar", "en"]) $(`#f-${L}-cov`).addEventListener("change", async (e) => {
+    const file = e.target.files[0], out = $(`#cov-${L}`); delete customCover[L]; out.innerHTML = "";
+    if (!file) return;
+    try { customCover[L] = await toJpeg(file); out.innerHTML = `<img class="thumb" src="${customCover[L]}" alt="">`; }
+    catch { out.innerHTML = `<div class="msg err">${esc(t("e_cover_bad"))}</div>`; }
+  });
 
   // show what is found in a chosen PDF straight away
   const parsed = {};
@@ -352,6 +384,10 @@ async function form(kind, code) {
           Object.assign(spec, { pages: r.pages, pageCount: r.pageCount, chapters: r.chapters, cover: r.cover });
         }
         if (docxFile) { say("ok", t("uploading", { f: docxFile.name })); spec.docx = { token: await upload("word", docxFile) }; }
+        if (customCover[L]) {
+          if (!pdfFile && !rec.f?.[L]?.pdf) return say("err", t("e_cover_need_pdf"));
+          spec.customCover = customCover[L];
+        }
         if (Object.keys(spec).length) body.editions[L] = spec;
       }
       if (!isM) {
@@ -468,6 +504,102 @@ async function formsView(type = "") {
     el.querySelector("[data-st]").addEventListener("click", async (e) => { await api("PATCH", "forms/" + el.dataset.id, { status: e.target.dataset.st }); formsView(type); });
     el.querySelector("[data-rmsub]").addEventListener("click", async () => { if (confirm(t("del") + "?")) { await api("DELETE", "forms/" + el.dataset.id); formsView(type); } });
   });
+}
+
+// ---------- hide what this user may not do (the server enforces it too) ----------
+function gate() {
+  if (!me || me.role === "owner") return;
+  const hide = (sel) => app.querySelectorAll(sel).forEach((e) => { e.hidden = true; });
+  const view = (location.hash || "").slice(1).split("/")[0];
+  if (!canUI("manuals", "edit")) hide('a[href^="#new/manual"],a[href^="#edit/manual/"]');
+  if (!canUI("drawings", "edit")) hide('a[href^="#new/drawing"],a[href^="#edit/drawing/"]');
+  if (!canUI("glossary", "edit")) hide('a[href^="#new/term"],a[href^="#edit/term/"]');
+  if (!canUI("updates", "edit")) hide('a[href^="#new/update"],a[href^="#edit/update/"]');
+  if (AREAS5.includes(view) && !canUI(view, "delete")) hide("[data-del],[data-i],[data-rmsub]");
+  if (!canUI("forms", "edit")) hide("[data-cm],[data-set],[data-st]");
+  if (!canUI("manuals", "edit") && !canUI("drawings", "edit")) hide(".addmenu");
+  app.querySelectorAll("#addlist a").forEach((a) => { const h = a.getAttribute("href"); if ((h === "#new/manual" && !canUI("manuals", "edit")) || (h === "#new/drawing" && !canUI("drawings", "edit"))) a.parentElement.hidden = true; });
+}
+new MutationObserver(gate).observe(app, { childList: true, subtree: true });
+$("#acct-btn").addEventListener("click", () => { location.hash = "#account"; });
+
+// ---------- my account ----------
+function accountView(forced) {
+  const env = me.envManaged;
+  app.innerHTML = `${forced ? "" : tabs("account")}<form class="card" id="af" novalidate style="max-width:480px;margin-inline:auto"><h1>${esc(t("pg_account"))}</h1>
+  ${forced ? `<div class="msg warn">${esc(t("acc_forced"))}</div>` : ""}${env ? `<div class="msg warn">${esc(t("acc_env"))}</div>` : ""}
+  <label for="ac">${esc(t("acc_current"))}</label><input id="ac" type="password" autocomplete="current-password" ${env ? "disabled" : ""}>
+  <label for="an">${esc(t("acc_new"))}</label><input id="an" type="password" autocomplete="new-password" minlength="8" ${env ? "disabled" : ""}>
+  <label for="ar2">${esc(t("acc_repeat"))}</label><input id="ar2" type="password" autocomplete="new-password" ${env ? "disabled" : ""}>
+  <div id="status-box"></div><div class="actions"><button class="btn" ${env ? "disabled" : ""}>${esc(t("acc_save"))}</button></div></form>`;
+  $("#af").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("#an").value !== $("#ar2").value) { $("#status-box").innerHTML = `<div class="msg err">${esc(t("acc_mismatch"))}</div>`; return; }
+    try {
+      const r = await api("POST", "account/password", { current: $("#ac").value, password: $("#an").value });
+      me = r.user; $("#status-box").innerHTML = `<div class="msg ok">${esc(t("acc_done"))}</div>`;
+      if (forced) setTimeout(() => { location.hash = ""; route(); }, 700);
+    } catch (x) { $("#status-box").innerHTML = `<div class="msg err">${esc(errText(x))}</div>`; }
+  });
+}
+
+// ---------- users (owner only) ----------
+const whenFmt = (iso) => iso ? new Date(iso).toLocaleString(lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB") : t("us_never");
+async function usersView() {
+  const n = seq;
+  const r = await api("GET", "users");
+  if (n !== seq) return;
+  app.innerHTML = `${tabs("users")}<div class="card"><div class="actions" style="margin:0 0 12px"><a class="btn" href="#users/new">${esc(t("us_add"))}</a></div><p class="hint">${esc(t("us_hint"))}</p>
+  <table><thead><tr><th>${esc(t("us_username"))}</th><th>${esc(t("us_name"))}</th><th>${esc(t("us_role"))}</th><th>${esc(t("us_status"))}</th><th>${esc(t("us_last"))}</th><th>${esc(t("c_act"))}</th></tr></thead><tbody>
+  ${r.users.map((u) => `<tr><td class="code">${esc(u.username)}</td><td>${esc(u.name)}</td><td>${esc(t("role_" + u.role))}</td><td><span class="tag${u.disabled ? " no" : ""}">${esc(t(u.disabled ? "us_disabled" : "us_active"))}</span></td><td>${esc(whenFmt(u.lastLogin))}</td><td class="act">${u.role === "owner" ? "" : `<a class="btn ghost small" href="#users/${esc(u.id)}">${esc(t("edit"))}</a>`}</td></tr>`).join("")}</tbody></table>
+  <p class="hint">${esc(t("us_owner_note"))}</p></div>`;
+}
+function permGrid(p) {
+  return `<table class="pgrid"><thead><tr><th></th>${LV.map((l) => `<th>${esc(t("lv_" + l))}</th>`).join("")}</tr></thead><tbody>${AREAS5.map((a) => `<tr><th scope="row">${esc(t("t_" + a))}</th>${LV.map((l) => `<td><input type="checkbox" data-pa="${a}" data-pl="${l}" aria-label="${esc(t("t_" + a) + " - " + t("lv_" + l))}" ${p?.[a]?.includes(l) ? "checked" : ""}></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function readGrid() {
+  const out = {}; AREAS5.forEach((a) => { out[a] = LV.filter((l) => app.querySelector(`[data-pa="${a}"][data-pl="${l}"]`)?.checked); });
+  return out;
+}
+async function userForm(id) {
+  const n = seq;
+  let u = null;
+  if (id) { const r = await api("GET", "users"); u = r.users.find((x) => x.id === id); if (!u || u.role === "owner") { location.hash = "#users"; return; } }
+  if (n !== seq) return;
+  app.innerHTML = `${crumb("users", t("t_users"))}<form class="card" id="uf" novalidate><h1>${esc(t(u ? "us_edit" : "us_add"))}</h1>
+  ${u ? `<p><b class="code">${esc(u.username)}</b> · <span class="tag${u.disabled ? " no" : ""}">${esc(t(u.disabled ? "us_disabled" : "us_active"))}</span></p>` : `<label for="nu">${esc(t("us_username"))}</label><input id="nu" type="text" dir="ltr" maxlength="32" autocapitalize="off" spellcheck="false" autocomplete="off"><p class="hint">${esc(t("us_username_hint"))}</p>`}
+  <label for="nn">${esc(t("us_name"))}</label><input id="nn" type="text" maxlength="80" value="${esc(u?.name || "")}">
+  ${u ? "" : `<label for="np">${esc(t("us_temp"))}</label><input id="np" type="password" autocomplete="new-password"><p class="hint">${esc(t("us_temp_hint"))}</p>`}
+  <fieldset class="perms"><legend>${esc(t("us_perms"))}</legend>${permGrid(u?.perms)}</fieldset><div id="status-box"></div>
+  <div class="actions"><button class="btn">${esc(t("save"))}</button><a class="btn ghost" href="#users">${esc(t("cancel"))}</a></div></form>
+  ${u ? `<div class="card"><h2>${esc(t("us_reset"))}</h2><p class="hint">${esc(t("us_reset_hint"))}</p><div class="actions" style="align-items:end"><input id="rp" type="password" autocomplete="new-password" style="max-width:260px"><button type="button" class="btn ghost" id="rpb">${esc(t("us_reset_btn"))}</button></div><div id="rp-box"></div></div>
+  <div class="card"><div class="actions"><button type="button" class="btn ghost" id="dis">${esc(t(u.disabled ? "us_enable" : "us_disable"))}</button><button type="button" class="btn danger" id="rm">${esc(t("us_delete"))}</button></div></div>` : ""}`;
+  app.querySelectorAll("[data-pl]").forEach((c) => c.addEventListener("change", () => {
+    const row = c.closest("tr");
+    if (c.checked && c.dataset.pl !== "view") row.querySelector('[data-pl="view"]').checked = true;
+    if (!c.checked && c.dataset.pl === "view") row.querySelectorAll("[data-pl]").forEach((x) => { x.checked = false; });
+  }));
+  const box = (el, cls, msg) => { $(el).innerHTML = `<div class="msg ${cls}">${esc(msg)}</div>`; };
+  $("#uf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      if (u) await api("PATCH", "users/" + u.id, { name: $("#nn").value, perms: readGrid() });
+      else await api("POST", "users", { username: $("#nu").value, name: $("#nn").value, password: $("#np").value, perms: readGrid() });
+      location.hash = "#users";
+    } catch (x) { box("#status-box", "err", errText(x)); }
+  });
+  if (u) {
+    $("#rpb").addEventListener("click", async () => { try { await api("POST", `users/${u.id}/password`, { password: $("#rp").value }); $("#rp").value = ""; box("#rp-box", "ok", t("us_saved")); } catch (x) { box("#rp-box", "err", errText(x)); } });
+    $("#dis").addEventListener("click", async () => { try { await api("PATCH", "users/" + u.id, { disabled: !u.disabled }); route(); } catch (x) { box("#status-box", "err", errText(x)); } });
+    $("#rm").addEventListener("click", async () => { if (!confirm(t("us_delete_confirm", { u: u.username }))) return; try { await api("DELETE", "users/" + u.id); location.hash = "#users"; } catch (x) { box("#status-box", "err", errText(x)); } });
+  }
+}
+async function activityView() {
+  const n = seq;
+  const r = await api("GET", "audit");
+  if (n !== seq) return;
+  const lab = (a) => { const k = "ac_" + a.replace(".", "_"); return t(k) !== k ? t(k) : a; };
+  app.innerHTML = `${tabs("activity")}<div class="card">${r.items.length ? `<table><thead><tr><th>${esc(t("act_when"))}</th><th>${esc(t("act_user"))}</th><th>${esc(t("act_action"))}</th><th>${esc(t("act_target"))}</th><th>${esc(t("act_ip"))}</th></tr></thead><tbody>${r.items.map((x) => `<tr><td>${esc(whenFmt(x.t))}</td><td class="code">${esc(x.user)}</td><td>${esc(lab(x.action))}</td><td dir="auto">${esc(x.target)}</td><td class="code">${esc(x.ip)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">${esc(t("act_none"))}</p>`}</div>`;
 }
 
 route();

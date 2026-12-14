@@ -462,6 +462,7 @@ p.err{color:#b3261e;font-weight:600}
 .pager a:hover,.pager a:focus-visible{background:var(--panel)}
 .pager small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
 .pager .pg-next{margin-inline-start:auto}
+.pg canvas{direction:ltr}
 /* document name while scrolling */
 .titlepill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;max-width:min(92vw,720px);padding:7px 18px;border-radius:999px;background:var(--teal2);color:#fff;box-shadow:0 4px 18px #0003;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .titlepill .code{color:#d7efb4;margin-inline-end:6px}

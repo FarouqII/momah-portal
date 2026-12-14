@@ -190,8 +190,12 @@ progress::-moz-progress-bar{background:var(--green)}
 .settings h2{margin-top:0}
 /* long forms: keep Save in reach */
 form.card>.actions{position:sticky;bottom:0;background:var(--panel);padding:12px 0 4px;margin-top:22px;border-top:1px solid var(--line);z-index:5}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}}
+@media(max-width:700px){.subnav{top:64px}}
+#app>.login{margin-top:60px}
+
 /* + Add menu */
-.addmenu{position:relative;display:inline-block;margin:16px 0px}
+.addmenu{position:relative;display:inline-block;margin-top:16px}
 .btn.add{background:var(--green);border-color:var(--green);color:#10260a;font-size:17px;min-height:48px;padding:8px 26px;box-shadow:0 4px 14px #0003}
 .btn.add:hover{background:#7dbb45;border-color:#7dbb45}
 #addlist{position:absolute;z-index:30;top:calc(100% + 8px);inset-inline-start:0;min-width:260px;margin:0;padding:6px;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0004;animation:pillin .18s ease-out}
@@ -201,6 +205,11 @@ form.card>.actions{position:sticky;bottom:0;background:var(--panel);padding:12px
 #addlist a:hover,#addlist a:focus-visible{background:var(--panel);color:var(--teal2)}
 @keyframes pillin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#addlist{animation:none}}
-@media(max-width:900px){.hero-in{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}}
-@media(max-width:700px){.subnav{top:64px}}
-#app>.login{margin-top:60px}
+
+/* users, permissions */
+[hidden]{display:none!important}
+#who{font-size:.85rem;opacity:.85;white-space:nowrap}
+.pgrid{width:auto;min-width:320px}.pgrid th,.pgrid td{text-align:center;padding:8px 14px}.pgrid tbody th{text-align:start;font-weight:600}
+.pgrid input[type=checkbox]{margin:0}
+fieldset.perms{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:16px 0}
+fieldset.perms legend{padding:0 6px;font-weight:700}
