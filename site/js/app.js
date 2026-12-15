@@ -764,7 +764,41 @@
   }
 
   /* ---------- guideline details ---------- */
-  function doc(code) {
+  /* ADDED: appendices of a manual (Excel workbooks with PDF and Word copies) */
+Object.assign(S.ar, { apx_t: "الملاحق المرفقة", apx_p: "ملفات مرفقة بهذا الدليل وصادرة معه. يمكن عرض نسخة PDF منها أو تنزيل ملف Excel الأصلي (قد يحتوي على وحدات ماكرو) أو نسخة Word.", apx_xlsm: "تنزيل ملف Excel", apx_pdf: "عرض PDF", apx_pdfd: "تنزيل PDF", apx_docx: "تنزيل Word", apx_v: "الدليل وملاحقه", apx_man: "الدليل" });
+Object.assign(S.en, { apx_t: "Appendices", apx_p: "Files issued with this guideline and bound to it. View the PDF copy, download the original Excel workbook (it may contain macros), or the Word copy.", apx_xlsm: "Download Excel", apx_pdf: "View PDF", apx_pdfd: "Download PDF", apx_docx: "Download Word", apx_v: "Guideline and appendices", apx_man: "Guideline" });
+const apxHref = (c, id) => "#view-" + c.toLowerCase() + "-apx-" + String(id).toLowerCase();
+const apxDl = (d, x, f, k) => `<a class="btn small ghost" href="${esc(f.path)}" download="${esc(d.code + " - Appendix " + x.id + "." + f.path.split(".").pop())}">${esc(t(k))}</a>`;
+function apxMini(d, cur) { /* small list under the table of contents: the guideline and its appendices that have a PDF */
+  const xs = (d.apx || []).filter(x => x.pdf); if (!xs.length) return "";
+  const L = d.f[lang] ? lang : other(lang), mine = d.f && d.f[L];
+  const it = (on, h, label, tag) => `<li><a class="${on ? "on" : ""}" href="${h}"><span>${esc(label)}</span><span class="pg">${esc(tag)}</span></a></li>`;
+  return `<h2 class="h3">${esc(t("apx_v"))}</h2><ol class="vapx" dir="${lang === "ar" ? "rtl" : "ltr"}">${cur && mine ? it(false, href(d.code, 1, L), tt(d), t("apx_man")) : ""}${xs.map(x => it(String(x.id).toLowerCase() === String(cur).toLowerCase(), apxHref(d.code, x.id), (lang === "ar" ? x.ar : x.en), x.id)).join("")}</ol>`;
+}
+function apxFind(code, id) { const d = BY[code], x = d && (d.apx || []).find(a => String(a.id).toLowerCase() === String(id).toLowerCase()); return [d, x]; }
+function apxViewer(code, id) {
+  const [d, x] = apxFind(code, id); if (!x || !x.pdf) return notFound();
+  const nm = lang === "ar" ? x.ar : x.en, sub = lang === "ar" ? x.en : x.ar;
+  return `<div class="viewer"><aside class="vside"><a class="vback" href="${href(code)}">${lang === "ar" ? "→" : "←"} ${esc(t("v_back"))}</a><div class="vhead"><div><span class="code">${d.code} · ${esc(x.id)}</span><b lang="${lang}">${esc(nm)}</b><small lang="${lang === "ar" ? "en" : "ar"}">${esc(sub)}</small></div></div>
+  <div class="vbtns">${apxDl(d, x, x.pdf, "apx_pdfd")}${x.docx ? apxDl(d, x, x.docx, "apx_docx") : ""}${x.xlsm ? apxDl(d, x, x.xlsm, "apx_xlsm") : ""}</div>${apxMini(d, x.id)}</aside>
+  <div class="vmain" id="vmain"></div></div>`;
+}
+function bindApxViewer(code, id) {
+  const [d, x] = apxFind(code, id); if (!x || !x.pdf) return;
+  vState = { key: code + "-apx-" + x.id, f: { pdf: x.pdf.path, pages: 0, chapters: [] }, title: (lang === "ar" ? x.ar : x.en), zoom: 1, n: 1 };
+  buildPages(1);
+}
+function apxSection(d) {
+  if (!d.apx || !d.apx.length) return "";
+  const ext = f => f.path.split(".").pop().toUpperCase();
+  return `<section class="dsec" id="appendices"><h2>${esc(t("apx_t"))}</h2><p class="lead">${esc(t("apx_p"))}</p><ul class="apx-list">${d.apx.map(x => {
+    const nm = lang === "ar" ? x.ar : x.en, sub = lang === "ar" ? x.en : x.ar;
+    const b = (f, key, cls, extra) => f ? `<a class="btn small ${cls}" href="${esc(f.path)}" ${extra}>${esc(t(key))} <small>${esc(ext(f))} · ${esc(mb(f.size))}</small></a>` : "";
+    const dn = f => `download="${esc(d.code + " - Appendix " + x.id + "." + f.path.split(".").pop())}"`;
+    return `<li><div class="apx-t"><b lang="${lang}">${esc(nm)}</b><small lang="${lang === "ar" ? "en" : "ar"}">${esc(sub)}</small></div><div class="btns">${(x.pdf ? `<a class="btn small" href="${apxHref(d.code, x.id)}">${esc(t("apx_pdf"))} <small>PDF · ${esc(mb(x.pdf.size))}</small></a>` : "")}${b(x.pdf, "apx_pdfd", "ghost", dn(x.pdf || {path: "x.pdf"}))}${b(x.docx, "apx_docx", "ghost", dn(x.docx || {path: "x.docx"}))}${b(x.xlsm, "apx_xlsm", "ghost", dn(x.xlsm || {path: "x.xlsm"}))}</div></li>`;
+  }).join("")}</ul></section>`;
+}
+function doc(code) {
     const d = BY[code];
     if (!d) return notFound();
     const a = AXB[d.ax],
@@ -830,6 +864,7 @@
             "",
           )}${(d.files || []).map((o) => `<li><a href="${esc(o.path)}" download="${esc(o.name)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${FI.pdf}</svg><span>${esc(o.name)}</span><small>${esc(mb(o.size))}</small></a></li>`).join("")}</ul>${d.kind === "dwg" ? "" : `<p class="hint">${esc(t("d_files_p"))}</p>`}`
   }</aside></div>
+  ${apxSection(d)}
   ${d.chapters.length ? `<section class="dsec"><h2>${esc(t("d_toc"))}</h2><p class="lead">${esc(t("d_toc_p"))}</p><div class="toc" dir="${d.ed === "ar" ? "rtl" : "ltr"}">${d.chapters.map((c) => `<details><summary><a href="${href(code, 1)}" data-pg="${c[1]}">${esc(c[0])}</a><span class="pg">${esc(t("p"))} ${c[1]}</span></summary>${c[2].length ? `<ul>${c[2].map((x) => `<li><a href="${href(code, 1)}" data-pg="${x[1]}">${esc(x[0])}</a><span class="pg">${x[1]}</span></li>`).join("")}</ul>` : ""}</details>`).join("")}</div></section>` : ""}
   ${rels.length ? `<section class="dsec"><h2>${esc(t("d_rel"))}</h2><p class="lead">${esc(t("d_rel_p"))}</p><ul class="rel-grid">${rels.map(([c, n]) => `<li><button type="button" data-qv="${c}">${coverHTML(BY[c], "tiny")}<span><span class="code">${c}</span><br>${esc(tt(BY[c]))}</span><span class="meter"><i style="width:${Math.round((n / mx) * 100)}%"></i></span></button></li>`).join("")}</ul></section>` : ""}
   ${d.status === "prep" ? "" : feedback(d)}</div>`;
@@ -994,7 +1029,7 @@
   <div class="vbtns">${dlBtns(d, L, "small")}${o ? `<a class="btn small ghost" href="${href(code, 1, other(L))}" lang="${other(L)}">${esc(t("read_" + other(L)))}</a>` : ""}</div>
   <form id="vfind" role="search" class="vfind"><label for="vq">${esc(t("v_find"))}</label><div><input id="vq" type="search" placeholder="${esc(t("v_find_ph"))}" value="${esc(lastQ)}"><button class="btn small" type="submit">${esc(t("sr_btn"))}</button></div></form>
   <div id="vres" aria-live="polite"></div>
-  <h2 class="h3">${esc(t("v_toc"))}</h2><ol class="vtoc" dir="${L === "ar" ? "rtl" : "ltr"}">${f.chapters.map((c) => `<li><button type="button" data-go="${c[1]}"><span>${esc(c[0])}</span><span class="pg">${c[1]}</span></button></li>`).join("")}</ol></aside>
+  <h2 class="h3">${esc(t("v_toc"))}</h2><ol class="vtoc" dir="${L === "ar" ? "rtl" : "ltr"}">${f.chapters.map((c) => `<li><button type="button" data-go="${c[1]}"><span>${esc(c[0])}</span><span class="pg">${c[1]}</span></button></li>`).join("")}</ol>${apxMini(d, "")}</aside>
   <div class="vmain" id="vmain"></div></div>`;
   }
   /* hosted: pages drawn with pdf.js (no browser PDF viewer inside the preview frame); opened from a folder: the browser's own viewer */
@@ -1043,9 +1078,9 @@
     const f = vState.f,
       m = $("#vmain"),
       key = vState.key;
-    m.innerHTML = `<div class="pbar"><button type="button" class="btn small ghost" id="zo" aria-label="${esc(t("zoom_out"))}">−</button><label class="pgjump">${esc(t("v_pg"))} <input id="pgin" type="number" min="1" max="${f.pages}" value="${n}" inputmode="numeric"> / ${num(f.pages)}</label><button type="button" class="btn small ghost" id="zi" aria-label="${esc(t("zoom_in"))}">+</button></div><div class="pscroll" id="pscroll"><p class="hint ploading">${esc(t("v_load"))}</p></div>`;
+    m.innerHTML = `<div class="pbar"><button type="button" class="btn small ghost" id="zo" aria-label="${esc(t("zoom_out"))}">−</button><label class="pgjump">${esc(t("v_pg"))} <input id="pgin" type="number" min="1" max="${f.pages || 9999}" value="${n}" inputmode="numeric"> / <span id="pgtot">${f.pages ? num(f.pages) : "…"}</span></label><button type="button" class="btn small ghost" id="zi" aria-label="${esc(t("zoom_in"))}">+</button></div><div class="pscroll" id="pscroll"><p class="hint ploading">${esc(t("v_load"))}</p></div>`;
     $("#pgin").addEventListener("change", (e) => {
-      const v = Math.min(f.pages, Math.max(1, +e.target.value || 1));
+      const v = Math.min(f.pages || 9999, Math.max(1, +e.target.value || 1));
       openPage(v);
     });
     if (LOCAL) {
@@ -1063,6 +1098,7 @@
       return;
     }
     if (!vState || vState.key !== key || !document.contains(m)) return;
+  if (!f.pages) { f.pages = pdf.numPages; const pt = $("#pgtot"); if (pt) pt.textContent = num(pdf.numPages); $("#pgin").max = pdf.numPages; }
     const first = await pdf.getPage(1),
       vp = first.getViewport({ scale: 1 }),
       ratio = vp.height / vp.width;
@@ -1703,8 +1739,10 @@
         VL = mL[2].toLowerCase();
       }
       sec = BY[c] && BY[c].kind === "dwg" ? "drawings" : "library";
-      html = v ? viewer(c, VL) : doc(c);
+      const ax = v && /^(.+)-APX-([A-Z0-9-]+)$/.exec(c);
+      html = ax ? apxViewer(ax[1], ax[2]) : v ? viewer(c, VL) : doc(c);
       after = () => {
+        if (ax) return bindApxViewer(ax[1], ax[2]);
         if (BY[c]) {
           if (v) {
             if (BY[c].f[VL]) bindViewer(c, VL);

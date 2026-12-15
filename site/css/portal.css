@@ -470,3 +470,18 @@ p.err{color:#b3261e;font-weight:600}
 @keyframes pillslide{from{opacity:0;transform:translate(-50%,-160%)}to{opacity:1;transform:translate(-50%,0)}}
 .titlepill{animation:pillslide .3s ease-out}
 @media(prefers-reduced-motion:reduce){.titlepill{animation:none}}
+
+/* ADDED: appendices of a manual */
+.apx-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.apx-list li{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.apx-t{display:grid;gap:4px;min-width:0;flex:1 1 320px}
+.apx-t small{color:var(--mute)}
+.apx-list .btns{display:flex;flex-wrap:wrap;gap:8px}
+.apx-list .btn small{opacity:.8;font-weight:400;margin-inline-start:6px}
+
+/* ADDED: appendix list under the viewer's table of contents */
+.vapx{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.vapx a{display:flex;flex-direction:column-reverse;justify-content:space-between;gap:8px;border-radius:6px;padding:6px 8px;color:inherit;text-decoration:none;font-size:.9rem}
+.vapx a:hover{background:var(--bg)}
+.vapx a.on{background:var(--teal);color:#fff}
+.vapx .pg{opacity:.7;white-space:nowrap}

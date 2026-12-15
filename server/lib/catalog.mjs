@@ -147,6 +147,9 @@ async function applyEdition(rec, L, spec, { dir, coverDir, withWord }) {
     await writeAtomic(path.join(SITE, "text", `${code}-${L}.js`),
       `window.PTXT=window.PTXT||{};PTXT[${JSON.stringify(`${code}-${L}`)}]=${dumps(pages)};\n`);
   }
+  // a cover chosen by hand replaces the one taken from the PDF (needs a PDF, new or already there)
+  const custom = jpegFromDataUrl(spec?.customCover);
+  if (custom && (cur.pdf || spec?.pdf?.token)) { cur.cover = `${coverDir}/${ed(code, L, "jpg")}`; await writeAtomic(path.join(SITE, cur.cover), custom); }
   for (const [from, to] of moves) await moveFile(from, to);
   used.forEach(uploads.release);
   if (!withWord) { delete cur.docx; delete cur.dsize; }
@@ -156,7 +159,7 @@ async function applyEdition(rec, L, spec, { dir, coverDir, withWord }) {
   const ordered = {}; for (const k of order) if (k in cur) ordered[k] = cur[k];
   rec.f = rec.f || {}; rec.f[L] = Object.assign(ordered, cur);
 }
-const ORDER = ["code", "ar", "en", "ax", "sum", "status", "rev", "date", "tables", "figs", "refs", "inc", "pc", "kind", "f", "files"];
+const ORDER = ["code", "ar", "en", "ax", "sum", "status", "rev", "date", "tables", "figs", "refs", "inc", "pc", "kind", "f", "apx", "files"];
 /** Keys in the same order the generator writes them, so version-control diffs stay small. */
 function ordered(rec) { const o = {}; for (const k of ORDER) if (k in rec) o[k] = rec[k]; return Object.assign(o, rec); }
 
@@ -177,6 +180,42 @@ async function ensureFree(code, other) {
 }
 
 // ---------- manuals ----------
+
+// ---------- appendices of a manual: Excel workbook (+ optional PDF and Word copies) ----------
+const APX_ID = /^[A-Za-z0-9-]{1,12}$/;
+/** `list` is the final list of appendices: each { id, ar, en, xlsm|pdf|docx: { path } (keep) | { token } (new file) | absent (none) }. */
+async function applyAppendices(rec, list) {
+  const code = rec.code, have = rec.apx || [], out = [], moves = [], trash = [], seen = new Set();
+  const KEYS = [["xlsm", "sheet"], ["pdf", "pdf"], ["docx", "word"]];
+  for (const it of list.slice(0, 30)) {
+    const id = String(it.id || "").trim();
+    if (!APX_ID.test(id) || seen.has(id.toUpperCase())) throw new AppError(400, "bad_appendix");
+    seen.add(id.toUpperCase());
+    const old = have.find((x) => x.id === id) || {};
+    const next = { id, ar: clean(it.ar, 200), en: clean(it.en, 200) };
+    if (!next.ar || !next.en) throw new AppError(400, "bad_appendix");
+    for (const [key, kind] of KEYS) {
+      const act = it[key];
+      if (act?.token) {
+        const t = uploads.take(act.token, kind), rel = `docs/appendices/${code}-${id}${path.extname(t.name).toLowerCase()}`;
+        moves.push({ from: t.path, rel, tok: act.token });
+        next[key] = { path: rel, size: t.size };
+        if (old[key] && old[key].path !== rel) trash.push(old[key].path);
+      } else if (act?.path && old[key]?.path === act.path) next[key] = old[key];
+      else if (old[key]) trash.push(old[key].path);
+    }
+    if (!next.xlsm) throw new AppError(400, "need_file");
+    out.push(next);
+  }
+  for (const o of have) if (!seen.has(o.id.toUpperCase())) for (const [key] of KEYS) if (o[key]) trash.push(o[key].path);
+  for (const rel of trash) await toTrash(rel);
+  for (const m of moves) {
+    if (await exists(path.join(SITE, m.rel))) await toTrash(m.rel);
+    await moveFile(m.from, path.join(SITE, m.rel)); uploads.release(m.tok);
+  }
+  if (out.length) rec.apx = out; else delete rec.apx;
+}
+
 export function saveManual(body) {
   return withLock(async () => {
     const m = await readManuals(), drawings = await readDrawings();
@@ -196,6 +235,7 @@ export function saveManual(body) {
       for (const [k, v] of Object.entries(body.refs).slice(0, 40)) if (CODE_RE.test(k) && num(v) > 0) rec.refs[k] = num(v);
     } else rec.refs = rec.refs || {};
     for (const L of LANGS) if (body.editions?.[L]) await applyEdition(rec, L, body.editions[L], { dir: "docs", coverDir: "assets/covers", withWord: true });
+    if (Array.isArray(body.apx)) await applyAppendices(rec, body.apx);
     if (!rec.f) rec.f = {};
     if (c.status !== "prep" && !rec.f.ar && !rec.f.en) throw new AppError(400, "need_file");
     if (isNew) m.docs.push(ordered(rec)); else m.docs[m.docs.indexOf(m.docs.find((d) => d.code === code))] = ordered(rec);
@@ -214,6 +254,7 @@ export function removeManual(codeIn) {
       for (const k of ["pdf", "docx", "cover"]) await toTrash(f[k]);
       await toTrash(`text/${code}-${L}.js`);
     }
+    for (const x of rec.apx || []) for (const k of ["xlsm", "pdf", "docx"]) await toTrash(x[k]?.path);
     m.docs.splice(i, 1);
     await saveManuals(m);
     return { ok: true };

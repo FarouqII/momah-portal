@@ -8,8 +8,10 @@ const TMP = path.join(DATA, "tmp");
 const EXT = {
   pdf: [".pdf"],
   word: [".docx", ".doc"],
+  // Excel workbooks attached to a manual as appendices (macro-enabled .xlsm included)
+  sheet: [".xlsm", ".xlsx"],
   // drawings and other original files
-  other: [".dwg", ".dxf", ".dwf", ".rvt", ".ifc", ".xlsx", ".xls", ".zip", ".png", ".jpg", ".jpeg", ".tif", ".tiff"],
+  other: [".dwg", ".dxf", ".dwf", ".rvt", ".ifc", ".xlsx", ".xlsm", ".xls", ".zip", ".png", ".jpg", ".jpeg", ".tif", ".tiff"],
 };
 const tokens = new Map(); // token -> { path, name, kind, size }
 
@@ -23,7 +25,7 @@ async function looksValid(file, ext) {
     const { bytesRead } = await fh.read(buf, 0, 1024, 0);
     const head = buf.subarray(0, bytesRead);
     if (ext === ".pdf") return head.includes("%PDF-");
-    if (ext === ".docx" || ext === ".xlsx")
+    if (ext === ".docx" || ext === ".xlsx" || ext === ".xlsm")
       return (
         head.length > 4 &&
         head[0] === 0x50 &&

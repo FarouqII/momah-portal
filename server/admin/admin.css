@@ -213,3 +213,8 @@ form.card>.actions{position:sticky;bottom:0;background:var(--panel);padding:12px
 .pgrid input[type=checkbox]{margin:0}
 fieldset.perms{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:16px 0}
 fieldset.perms legend{padding:0 6px;font-weight:700}
+
+/* appendices */
+.apx{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--bg)}
+.apx .row{margin-bottom:8px}
+label.chk{display:flex;gap:6px;align-items:center;font-weight:400;margin-top:6px}
