@@ -485,3 +485,9 @@ p.err{color:#b3261e;font-weight:600}
 .vapx a:hover{background:var(--bg)}
 .vapx a.on{background:var(--teal);color:#fff}
 .vapx .pg{opacity:.7;white-space:nowrap}
+
+/* ADDED: selectable text over the PDF pages */
+.pscroll .pg{position:relative}
+.textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;direction:ltr;text-align:initial;opacity:1}
+.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}
+.textLayer ::selection{background:rgba(4,107,106,.35)}

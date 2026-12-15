@@ -1123,7 +1123,7 @@ function doc(code) {
       c.width = v.width;
       c.height = v.height;
       await page.render({ canvasContext: c.getContext("2d"), viewport: v })
-        .promise;
+        .promise; try { await addText(page, el, w / page.getViewport({ scale: 1 }).width); } catch (e) { /* the page stays readable without a text layer */ }
     };
     const io = new IntersectionObserver(
       (es) =>
@@ -1162,7 +1162,16 @@ function doc(code) {
     $("#zo").addEventListener("click", () => rezoom(1 / 1.2));
     goPage(n);
   }
-  function goPage(n) {
+  /* ADDED: invisible text layer over each rendered page so the text can be selected and copied */
+async function addText(page, el, scale) {
+  const old = el.querySelector(".textLayer"); if (old) old.remove();
+  const box = document.createElement("div"); box.className = "textLayer"; el.appendChild(box);
+  box.style.setProperty("--scale-factor", scale); box.style.setProperty("--total-scale-factor", scale);
+  const vp = page.getViewport({ scale }), lib = window.pdfjsLib;
+  if (lib.TextLayer) await new lib.TextLayer({ textContentSource: page.streamTextContent(), container: box, viewport: vp }).render();
+  else await lib.renderTextLayer({ textContentSource: page.streamTextContent(), container: box, viewport: vp, textDivs: [] }).promise;
+}
+function goPage(n) {
     const el = document.querySelector(`#pscroll .pg[data-p="${n}"]`);
     if (el) {
       el.scrollIntoView({ block: "start" });
